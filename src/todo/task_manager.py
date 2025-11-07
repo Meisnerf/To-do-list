@@ -25,15 +25,21 @@ class TaskManager:
         return list(self._tarefas)
 
     def concluir_tarefa(self, titulo: str) -> None:
-        for tarefa in self._tarefas:
-            if tarefa.titulo == titulo:
-                tarefa.concluida = True
-                return
-        raise KeyError("tarefa não encontrada")
+        encontrado = self._encontrar_por_titulo(titulo)
+        if encontrado is None:
+            raise KeyError("tarefa não encontrada")
+        _, tarefa = encontrado
+        tarefa.concluida = True
 
     def remover_tarefa(self, titulo: str) -> None:
+        encontrado = self._encontrar_por_titulo(titulo)
+        if encontrado is None:
+            raise KeyError("tarefa não encontrada")
+        idx, _ = encontrado
+        self._tarefas.pop(idx)
+
+    def _encontrar_por_titulo(self, titulo: str) -> tuple[int, Tarefa] | None:
         for idx, tarefa in enumerate(self._tarefas):
             if tarefa.titulo == titulo:
-                self._tarefas.pop(idx)
-                return
-        raise KeyError("tarefa não encontrada")
+                return idx, tarefa
+        return None
