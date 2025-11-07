@@ -1,4 +1,4 @@
-from typing import Dict
+from typing import Dict, List
 from .models import Task
 from .exceptions import EmptyTitleError, DuplicateTitleError, TaskNotFoundError
 
@@ -28,3 +28,16 @@ class TaskManager:
             return self._tasks[key]
         except KeyError:
             raise TaskNotFoundError(f"task '{key}' not found")
+
+    def list_tasks(self) -> List[Task]:
+        return list(self._tasks.values())
+
+    def complete_task(self, title: str) -> None:
+        task = self.get_task(title)
+        task.completed = True
+
+    def remove_task(self, title: str) -> None:
+        key = self._clean_title(title)
+        if key not in self._tasks:
+            raise TaskNotFoundError(f"task '{key}' not found")
+        del self._tasks[key]
