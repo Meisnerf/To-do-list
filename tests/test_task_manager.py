@@ -1,4 +1,6 @@
+import pytest
 from todo.task_manager import TaskManager
+from todo.exceptions import EmptyTitleError
 
 
 def test_add_task_success():
@@ -9,3 +11,10 @@ def test_add_task_success():
     assert task.description == "Pagar água e luz"
     assert task.completed is False
 
+
+def test_add_task_reject_empty_title():
+    tm = TaskManager()
+    with pytest.raises(EmptyTitleError):
+        tm.add_task("", "Sem título")
+    with pytest.raises(EmptyTitleError):
+        tm.add_task("   ", "Apenas espaços")
