@@ -18,3 +18,21 @@ def test_adiciona_tarefa_cria_pendente_e_listavel():
     assert len(lista) == 1
     assert lista[0].titulo == "Estudar TDD"
 
+
+def test_nao_permite_titulo_vazio_ou_espacos():
+    from todo.task_manager import TaskManager
+
+    tm = TaskManager()
+    with pytest.raises(ValueError):
+        tm.adicionar_tarefa("")
+    with pytest.raises(ValueError):
+        tm.adicionar_tarefa("   ")
+
+
+def test_nao_permite_titulos_duplicados():
+    from todo.task_manager import TaskManager
+
+    tm = TaskManager()
+    tm.adicionar_tarefa("Estudar TDD")
+    with pytest.raises(ValueError):
+        tm.adicionar_tarefa("Estudar TDD")
