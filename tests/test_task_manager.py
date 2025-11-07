@@ -33,6 +33,32 @@ def test_nao_permite_titulos_duplicados():
     from todo.task_manager import TaskManager
 
     tm = TaskManager()
-    tm.adicionar_tarefa("Estudar TDD")
+        tm.adicionar_tarefa("Estudar TDD")
     with pytest.raises(ValueError):
         tm.adicionar_tarefa("Estudar TDD")
+
+
+def test_concluir_tarefa_por_titulo():
+    from todo.task_manager import TaskManager
+
+    tm = TaskManager()
+    tm.adicionar_tarefa("Estudar TDD")
+    tm.concluir_tarefa("Estudar TDD")
+
+    tarefa = tm.listar_tarefas()[0]
+    assert tarefa.concluida is True
+
+    with pytest.raises(KeyError):
+        tm.concluir_tarefa("Inexistente")
+
+
+def test_remover_tarefa_por_titulo():
+    from todo.task_manager import TaskManager
+
+    tm = TaskManager()
+    tm.adicionar_tarefa("Estudar TDD")
+    tm.remover_tarefa("Estudar TDD")
+
+    assert tm.listar_tarefas() == []
+    with pytest.raises(KeyError):
+        tm.remover_tarefa("Inexistente")
