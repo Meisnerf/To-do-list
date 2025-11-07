@@ -10,10 +10,16 @@ class TaskManager:
         self._tarefas: List[Tarefa] = []
 
     def adicionar_tarefa(self, titulo: str, descricao: str = "") -> Tarefa:
-        tarefa = Tarefa(titulo=titulo, descricao=descricao, concluida=False)
+        titulo_normalizado = (titulo or "").strip()
+        if not titulo_normalizado:
+            raise ValueError("título não pode ser vazio")
+
+        if any(t.titulo == titulo_normalizado for t in self._tarefas):
+            raise ValueError("título já cadastrado")
+
+        tarefa = Tarefa(titulo=titulo_normalizado, descricao=descricao, concluida=False)
         self._tarefas.append(tarefa)
         return tarefa
 
     def listar_tarefas(self) -> List[Tarefa]:
         return list(self._tarefas)
-
