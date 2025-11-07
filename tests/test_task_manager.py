@@ -33,7 +33,7 @@ def test_nao_permite_titulos_duplicados():
     from todo.task_manager import TaskManager
 
     tm = TaskManager()
-        tm.adicionar_tarefa("Estudar TDD")
+    tm.adicionar_tarefa("Estudar TDD")
     with pytest.raises(ValueError):
         tm.adicionar_tarefa("Estudar TDD")
 
